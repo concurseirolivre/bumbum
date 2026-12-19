@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Bumbum Boom!</title>
+<meta name="claude:search" content="Jogo casual em português com bichinhos fofinhos que acendem o bumbum. No modo Memória o jogador repete a sequência; no Toque Rápido toca cada nádega acesa antes do tempo acabar e, em fases especiais, dá o máximo de tapinhas. Tem fases infinitas, vidas e combos. Visual de brinquedo kawaii em tons de água-marinha e rosa. Lembra Genius, Simon e jogos de reflexo.">
+<meta name="theme-color" content="#3fbfb2">
+<link rel="icon" href="assets/icone-192.png">
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body data-tela="carregando" data-clima="dia">
+<div class="cenario" aria-hidden="true"><div class="dia"></div><div class="noite"></div><div class="festa"><i></i></div><div class="chao"></div></div>
+
+<section id="carregando" class="tela"><img src="assets/logo.webp" alt="Bumbum Boom!"><div class="carga"><i id="carga"></i></div></section>
+
+<section id="inicio" class="tela">
+  <h1><img src="assets/logo.webp" alt="Bumbum Boom!"></h1>
+  <div id="turma" aria-hidden="true"></div>
+  <div class="menu">
+    <p class="recorde"><span id="inicio-dif"></span><strong id="inicio-recorde"></strong></p>
+    <button id="b-jogar" class="bt grande rosa">Jogar</button>
+    <div class="dupla"><button id="b-colecao" class="bt creme">Coleção</button><button id="b-config" class="bt creme">Configurações</button></div>
+  </div>
+</section>
+
+<section id="modos" class="tela">
+  <header class="topo"><button class="redondo voltar" aria-label="Voltar"><svg viewBox="0 0 24 24"><path d="M14 5l-7 7 7 7"/></svg></button><h2>Escolha o modo</h2></header>
+  <div id="lista-modos"></div>
+</section>
+
+<section id="jogo" class="tela">
+  <header class="placar">
+    <button id="b-pausa" class="redondo" aria-label="Pausar"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
+    <div class="fase"><small id="fase-nome">Fase</small><b id="fase">1</b></div>
+    <div class="pontos"><small>Pontos</small><b id="pontos">0</b></div>
+    <div id="vidas" class="vidas" role="img" aria-label="3 vidas"></div>
+  </header>
+  <div class="faixa"><div id="combo" class="ficha combo" hidden></div><div id="fichas"></div></div>
+  <div id="palco" role="group" aria-label="Personagens"></div>
+  <div id="conta"></div>
+  <footer class="rodape">
+    <p id="fala" aria-live="polite"></p>
+    <div id="passos" role="img"></div>
+    <div class="tempo"><i id="tempo"></i></div>
+  </footer>
+  <div id="anuncio" aria-live="polite"></div>
+  <div id="cartaz"></div>
+</section>
+
+<section id="derrota" class="tela">
+  <h2>Caiu de bumbum!</h2>
+  <div id="pilha" aria-hidden="true"></div>
+  <div class="papel">
+    <p id="d-novo" class="novo" hidden>Novo recorde!</p>
+    <p class="final"><small>Pontuação final</small><b id="d-pontos">0</b></p>
+    <dl><div><dt>Recorde</dt><dd id="d-recorde"></dd></div><div><dt id="d-fase-nome">Fase</dt><dd id="d-fase"></dd></div><div><dt>Maior combo</dt><dd id="d-combo"></dd></div></dl>
+  </div>
+  <div class="menu"><button id="b-denovo" class="bt grande rosa">Tentar novamente</button><button id="b-menu" class="bt creme">Menu</button></div>
+</section>
+
+<section id="colecao" class="tela">
+  <header class="topo"><button class="redondo voltar" aria-label="Voltar"><svg viewBox="0 0 24 24"><path d="M14 5l-7 7 7 7"/></svg></button><h2>Coleção</h2><span id="c-total"></span></header>
+  <div id="grade"></div>
+</section>
+
+<section id="config" class="tela">
+  <header class="topo"><button class="redondo voltar" aria-label="Voltar"><svg viewBox="0 0 24 24"><path d="M14 5l-7 7 7 7"/></svg></button><h2>Configurações</h2></header>
+  <div class="papel ajustes">
+    <div data-chaves></div>
+    <fieldset id="dificuldades"><legend>Dificuldade</legend></fieldset>
+    <p class="nota">Cada dificuldade guarda o seu próprio recorde.</p>
+  </div>
+  <button id="b-apagar" class="bt liso">Apagar progresso</button>
+  <img class="mascote" src="assets/personagens/coelhinho.webp" alt="">
+</section>
+
+<dialog id="pausa"><h2>Pausa</h2><div data-chaves></div><button id="b-continuar" class="bt grande rosa">Continuar</button><button id="b-sair" class="bt creme">Sair para o menu</button></dialog>
+<dialog id="ficha"><button id="f-fechar" class="redondo" aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><button id="f-bicho" aria-label="Acender o bumbum"></button><h2 id="f-nome"></h2><p id="f-especie"></p><p id="f-frase"></p><div class="dupla"><button id="f-antes" class="bt creme">Anterior</button><button id="f-depois" class="bt creme">Próximo</button></div></dialog>
+
+<canvas id="particulas" aria-hidden="true"></canvas>
+<script type="module" src="js/principal.js"></script>
+</body>
+</html>
